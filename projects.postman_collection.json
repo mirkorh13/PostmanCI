@@ -1,0 +1,238 @@
+{
+  "info": {
+    "_postman_id": "bcdc57e0-3085-401f-ba5e-1d9874c6642b",
+    "name": "projects",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60430156",
+    "_collection_link": "https://go.postman.co/collection/60430156-bcdc57e0-3085-401f-ba5e-1d9874c6642b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var response = pm.response.json();\npm.collectionVariables.set(\"PROJECT_ID\", response.Id);\n\npm.test(\"verificar codigo de respuesta 200 \", function () {\n    pm.response.to.have.status(200);\n})\n\npm.test (\"verificar nombre del proyecto\", function() {\n   var jsonResponse = pm.response.json();\n    pm.expect(jsonResponse.Content).to.eql(\"API Rest\");\n})\n\npm.test (\"verificar codigo del proyecto\", function() {\n    var jsonResponse = pm.response.json();\n    pm.expect(jsonResponse.Icon).to.eql(6);\n})\n\npm.test (\"verificar id es numeric\", function() {\n    var jsonResponse = pm.response.json();\n    pm.expect(jsonResponse.Id).to.be.a(\"number\");\n})\n\n\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "mirko.13.qa2@gmail.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"Content\":\"API Rest\",\r\n \"Icon\": 6\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.ly/api/projects.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects.json"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var response = pm.response.json();\r\npm.collectionVariables.set(\"project_Id\", response.Id);\r\n\r\npm.test(\"verificar codigo de respuesta 200 \", function () {\r\n    pm.response.to.have.status(200);\r\n})\r\n\r\npm.test (\"verificar nombre del proyecto\", function() {\r\n   var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Content).to.eql(\"API Rest Actualizado\");\r\n})\r\n\r\npm.test (\"verificar codigo del proyecto\", function() {\r\n    var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Icon).to.eql(3);\r\n})\r\n\r\npm.test (\"verificar id es numeric\", function() {\r\n    var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Id).to.be.a(\"number\");\r\n})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "mirko.13.qa2@gmail.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"Content\": \"API Rest Actualizado\",\r\n  \"Icon\": 3\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.ly/api/projects/{{PROJECT_ID}}.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{PROJECT_ID}}.json"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var response = pm.response.json();\r\npm.collectionVariables.set(\"projectId\", response.Id);\r\n\r\npm.test(\"verificar codigo de respuesta 200 \", function () {\r\n    pm.response.to.have.status(200);\r\n})\r\n\r\npm.test (\"verificar nombre del proyecto\", function() {\r\n   var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Content).to.eql(\"API Rest Actualizado\");\r\n})\r\n\r\npm.test (\"verificar codigo del proyecto\", function() {\r\n    var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Icon).to.eql(3);\r\n})\r\n\r\npm.test (\"verificar id es numeric\", function() {\r\n    var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Id).to.be.a(number);\r\n})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "mirko.13.qa2@gmail.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://todo.ly/api/projects/{{PROJECT_ID}}.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{PROJECT_ID}}.json"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var response = pm.response.json();\r\npm.collectionVariables.set(\"projectId\", response.Id);\r\n\r\npm.test(\"verificar codigo de respuesta 200 \", function () {\r\n    pm.response.to.have.status(200);\r\n})\r\n\r\npm.test (\"verificar nombre del proyecto\", function() {\r\n   var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Content).to.eql(\"API Rest Actualizado\");\r\n})\r\n\r\npm.test (\"verificar codigo del proyecto\", function() {\r\n    var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Icon).to.eql(3);\r\n})\r\n\r\npm.test (\"verificar id es numeric\", function() {\r\n    var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Id).to.be.a(number);\r\n})\r\n\r\npm.test (\"verificar id es numeric\", function() {\r\n    var jsonResponse = pm.response.json();\r\n    pm.expect(jsonResponse.Deleted).to.eql(true);\r\n})\r\n\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "mirko.13.qa2@gmail.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://todo.ly/api/projects/{{PROJECT_ID}}.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{PROJECT_ID}}.json"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "USER",
+      "value": ""
+    },
+    {
+      "key": "PASSWORD",
+      "value": ""
+    },
+    {
+      "key": "PROJECT_ID",
+      "value": ""
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "project_Id",
+      "value": ""
+    }
+  ]
+}
