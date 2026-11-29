@@ -1,28 +1,28 @@
-# Este flujo de trabajo realizará una instalación limpia de las dependencias de Node, las almacenará en caché/restaurará, compilará el código fuente y ejecutará pruebas en diferentes versiones de Node.
-# Para obtener más información, consulte: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
 
-nombre: ApiTest
+name: ApiTest
 
-en:
-  flujo_de_trabajo:
-  empujar:
-    ramas: [ "principal" ]
-  solicitud de extracción:
-    ramas: [ "principal" ]
+on:
+  workflow_dispatch: 
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
-empleos:
-  construir:
+jobs:
+  build:
 
     runs-on: ubuntu-latest
 
-    pasos:
-    - usos: actions/checkout@v4
-    - nombre: Usar Node.js
-      usos: actions/setup-node@v4
-      con:
-        versión del nodo: '22.x'
-    - nombre: instalar newman
-      ejecutar: npm install -g newman
-    - nombre: ejecutar prueba
-      ejecutar: newman run projects.postman_collection.json --env-var "USER=mirko.13.qa2@gmail.com" \
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22.x'
+    - name: install newman
+      run: npm install -g newman
+    - name: run test
+      run: newman run projects.postman_collection.json           --env-var "USER=mirko.13.qa3@gmail.com" \
           --env-var "PASSWORD=123456abC"
